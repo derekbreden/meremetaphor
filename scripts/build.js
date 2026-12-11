@@ -549,6 +549,15 @@ async function extractText() {
         .audio-word.current {
             background-color: #ffe066;
         }
+        .site-note {
+            text-align: center;
+            font-size: 0.85em;
+            color: #666;
+            margin: 2em 0 7em;
+        }
+        .site-note a {
+            color: inherit;
+        }
     </style>
     <script>
         function scrollToChapter(chapterId) {
@@ -774,6 +783,8 @@ async function extractText() {
     <div id="book-content">
 ${htmlContent}
     </div>
+    <div class="toc-separator"></div>
+    <p class="site-note">This site’s server records each page requested without keeping your IP address, sets no cookies, and loads nothing from other companies. <a href="/-/privacy">What this site records</a>.</p>
 </body>
 </html>`;
             
