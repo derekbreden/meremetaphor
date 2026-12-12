@@ -784,7 +784,7 @@ async function extractText() {
 ${htmlContent}
     </div>
     <div class="toc-separator"></div>
-    <p class="site-note">This site’s server records each page requested without keeping your IP address, sets no cookies, and loads nothing from other companies. <a href="/-/privacy">What this site records</a>.</p>
+    <p class="site-note">This site’s server records each page requested, and how the pointer moves and the page is scrolled on it, without keeping your IP address. It sets no cookies and loads nothing from other companies. <a href="/-/privacy">What this site records</a>.</p>
 </body>
 </html>`;
             
