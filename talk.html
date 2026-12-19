@@ -179,8 +179,15 @@
             bottom: 30px;
             right: 30px;
             display: flex;
+            align-items: center;
             gap: 10px;
             z-index: 100;
+        }
+
+        .navigation a {
+            color: #a78bfa;
+            font-size: 0.9em;
+            margin-right: 10px;
         }
 
         button {
@@ -449,6 +456,7 @@ global._ai_responses[setup_id] = {
     </div>
 
     <div class="navigation">
+        <a href="/-/privacy">Privacy</a>
         <button onclick="previousSlide()">Previous</button>
         <button onclick="nextSlide()">Next</button>
     </div>
