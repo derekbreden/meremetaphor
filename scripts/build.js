@@ -784,7 +784,7 @@ async function extractText() {
 ${htmlContent}
     </div>
     <div class="toc-separator"></div>
-    <p class="site-note"><a href="/-/privacy">Privacy</a></p>
+    <p class="site-note">By <a href="https://derekbreden.com/">Derek&nbsp;Bredensteiner</a> · <a href="/-/privacy">Privacy</a></p>
 </body>
 </html>`;
             
