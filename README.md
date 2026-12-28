@@ -1,3 +1,24 @@
+# Mere Metaphor
+
+[Watch Mere Metaphor](https://meremetaphor.com/) and scroll past the three films to [read and listen](https://meremetaphor.com/#read). Tap a word to hear Derek read from there. Watch here and Read from here keep your place. The transcript follows the recording. The illustrated book follows the [printed edition](https://meremetaphor.com/meremetaphor.pdf).
+
+## Build the current edition
+
+Use Node 22, Poppler, ImageMagick and FFmpeg.
+
+```sh
+npm ci
+npm run build
+npm test
+```
+
+Serve this directory over HTTP. The homepage is generated from the PDF, the timings in `scripts/narration.json` and the template in `scripts/page.html`. See [the project guide](AGENTS.md) for the sound and playback checks.
+
+---
+
+<details>
+<summary>How the original PDF and audio reader was built</summary>
+
 # Mere Metaphor: From PDF to Audio-Enhanced Website
 
 A complete pipeline that automatically converts book PDFs into clean, readable websites with optional synchronized audio highlighting. Built collaboratively with Claude Code over ~1 month.
@@ -215,3 +236,5 @@ This approach could work for:
 - Any PDF-first content that needs web distribution
 
 **Built collaboratively with Claude Code** - demonstrating how human creativity and AI capability can solve complex problems that neither could tackle alone.
+
+</details>

@@ -1,32 +1,22 @@
 # Mere Metaphor
 
-Website for the book *Mere Metaphor* at [meremetaphor.com](https://meremetaphor.com), served directly from `main` by `door` (`.nojekyll` and `CNAME` remain from GitHub Pages). The build converts the book's PDF into `index.html` with synchronized audio playback and word-by-word highlighting across all 12 recorded sections (35:34 duration, 4,019 transcribed words, ~94% sequential word match). The root also serves `talk.html` (*A Month with Claude Code*).
+[meremetaphor.com](https://meremetaphor.com/) is served directly from `main` by `door`. The root also serves `talk.html` (*A Month with Claude Code*).
 
-## Project structure
+Open the bare address. Watch comes first. Scroll past About the Author into the whole illustrated book, from the cover to the glossary, without choosing a format or loading another page. Derek asked for “the continuing scroll past the bottom”. A link to the films from the old book passed an earlier check that insisted the old reader stay unchanged. Test the order and the transition on the page itself. Keep old film links such as [/watch/#reading](https://meremetaphor.com/watch/#reading) and chapter links such as [Prayer](https://meremetaphor.com/#prayer-effects-of-self-reflection) working.
 
-### Core files
-- `meremetaphor.pdf` - Source PDF of the book (exported from Apple Pages)
-- `index.html` - Generated website page with synchronized audio reading experience
-- `talk.html` - Standalone slide deck (*A Month with Claude Code*)
-- `scripts/build.js` - Node.js script that parses `meremetaphor.pdf`, applies word timestamps, and generates `index.html` (keep shared footer links — Derek's portfolio link and `/-/privacy` — in sync between `scripts/build.js` and `index.html`)
-- `scripts/build-original.js` - Archived original non-audio build script
-- `transcribe-audio.js` - OpenAI Whisper (`whisper-1`) word-level transcription script at repo root (reads `book_audio.mp3`, writes `book_audio_transcription.json`, expects `OPENAI_API_KEY` and `openai`/`dotenv` packages if re-run)
-- `book_audio.mp3` - Combined audio file served by the website
-- `book_audio_transcription.json` - Word-level timestamp transcription
-- `images/` - Extracted chapter illustrations from the PDF
-- `package.json`, `.nojekyll`, `CNAME` - Node.js build config and domain files
+## Building and checking the page
 
-## Development commands
-
-- `npm install` - Install build dependencies (`pdf-parse`, `pdf-img-convert`, `pdf.js-extract`)
-- `npm run build` - Parse `meremetaphor.pdf` and generate audio-enhanced `index.html` with word-by-word highlighting
-- `npm run dev` - Alias for `npm run build`
-
-Run `npm run build` and verify `index.html` output before committing generator or PDF changes.
+- Edit `scripts/page.html` for the banner, films, controls and footer. Keep the portfolio and privacy links. The name in the banner is “abrleth”. The book carries the author's name.
+- `scripts/print.js` reads the print edition, including emphasis, insets and the masks for all 14 drawings. `scripts/build.js` generates `index.html`. In `scripts/narration.json`, each paragraph pairs milliseconds with the normalized print words. A mismatch should stop the build. Keep the printed wording in the book and the spoken wording in the films and transcript.
+- `watch/watch.css` and `formats.css` style the films and the reader. `watch/watch.js` connects them. With JavaScript off, the complete book and native film and audio controls remain available.
+- Use Node 22, Poppler (`pdfimages`), ImageMagick (`magick`) and FFmpeg (`ffmpeg`, `ffprobe`). After installing dependencies with `npm ci`, run `npm run build` and `npm test`. Include the generated page in changes to its source.
+- In Chrome, check the wide and narrow layouts. Tap “external” in Prayer. Try Watch here and Read from here, both playing and paused. Listen while scrolling away, then use Follow voice. Check “universe” at 33:18 and “24” in the definition of Recursion near 35:10. Play an excerpt and continue in the corresponding passage. Only one player should sound at a time.
 
 ## Audio file management
 
-Separate chapter recordings are noise-reduced and concatenated into one MP3 for web delivery and transcription.
+`watch/reading.m4a` is the full film's AAC track. It keeps the same volume and timing through a switch. To extract a replacement from a new full film, use `ffmpeg -i watch/mere-metaphor.mp4 -map 0:a:0 -c copy -movflags +faststart watch/reading.m4a`. Check the alignment against the new recording before releasing it.
+
+The earlier MP3 and transcription remain available. The following is the original recording process.
 
 ### Source files (originals, `.m4a`)
 - `cover_and_preface.m4a` - Cover and preface
@@ -44,7 +34,7 @@ Separate chapter recordings are noise-reduced and concatenated into one MP3 for 
 
 ### Processed & web delivery files
 - `*_gentle_gate.mp3` - Gentle-gate noise-reduced MP3 for each `.m4a` source above
-- `book_audio.mp3` - Combined 96 kbps MP3 used by the website and transcription
+- `book_audio.mp3` - Combined 96 kbps MP3 for the original transcription and fallback audio
 - `book_audio_transcription.json` - Word-level timestamps from Whisper
 
 ### Audio processing commands
@@ -75,13 +65,3 @@ ffmpeg -y \
 # Transcribe combined audio to book_audio_transcription.json
 node transcribe-audio.js
 ```
-
-## Architecture & design principles
-
-1. `pdf-parse` extracts text directly from `meremetaphor.pdf` (no static site generator or heavy build chain).
-2. `scripts/build.js` generates audio-ready HTML from the start using **sequential word placement** rather than retrofitting existing HTML:
-   - Maps transcription words in sequence during HTML generation with anchor-word gap filling and timestamp expansion.
-   - Handles special word mappings (e.g., `"3rd"` -> `"third"`, `"steiner"` -> `"bredensteiner"`).
-   - Excludes the table of contents from audio processing and formats glossary terms in bold.
-3. The generated `index.html` includes an audio player with seeking, four playback speeds (`1×`, `1.25×`, `1.5×`, `1.75×`), and iOS zoom-prevention / touch handling.
-4. Keep dependencies minimal and output clean, readable HTML focused on synchronized reading.

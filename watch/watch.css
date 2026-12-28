@@ -45,7 +45,7 @@ h1 img {
 }
 time { color: var(--rust); font-size: .93rem; font-variant-numeric: tabular-nums; }
 .films time { margin-left: .55rem; font-weight: 400; }
-section {
+.film {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
     gap: clamp(2rem, 4vw, 4rem);
@@ -151,11 +151,11 @@ footer {
 }
 footer img { border-radius: 50%; }
 @media (max-width: 720px) {
-    h1 img { margin-top: .5rem; }
-    .films { align-items: stretch; gap: .35rem; justify-content: space-between; font-size: clamp(.83rem, 3.8vw, 1rem); }
+    h1 img { margin-top: .2rem; }
+    .films { flex-wrap: nowrap; align-items: stretch; gap: .35rem; justify-content: space-between; font-size: clamp(.83rem, 3.8vw, 1rem); }
     .films a { display: flex; flex-direction: column; justify-content: space-between; padding: .8rem 0; }
     .films time { display: block; margin: .1rem 0 0; font-size: .85rem; }
-    section, .portrait { grid-template-columns: 100%; gap: 1.5rem; padding: 1.6rem 0 2rem; }
+    .film, .portrait { grid-template-columns: 100%; gap: 1.5rem; padding: 1.6rem 0 2rem; }
     .portrait .player {
         position: relative;
         top: auto;
