@@ -23,13 +23,17 @@ a, summary {
 }
 a:hover, summary:hover { color: var(--rust); }
 :focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
-h1 img {
-    display: block;
-    width: 100%;
-    height: auto;
+h1 {
+    background: #fff9ec;
     border-radius: .65rem;
     margin-top: .75rem;
 }
+h1 svg {
+    display: block;
+    width: calc(100% * 1540 / 2560);
+    margin: auto;
+}
+h1 .name { -webkit-user-select: all; user-select: all; }
 .films, .links { display: flex; flex-wrap: wrap; }
 .films {
     align-items: baseline;
@@ -151,7 +155,8 @@ footer {
 }
 footer img { border-radius: 50%; }
 @media (max-width: 720px) {
-    h1 img { margin-top: .2rem; }
+    h1 { margin-top: .2rem; }
+    h1 svg { width: 100%; }
     .films { flex-wrap: nowrap; align-items: stretch; gap: .35rem; justify-content: space-between; font-size: clamp(.83rem, 3.8vw, 1rem); }
     .films a { display: flex; flex-direction: column; justify-content: space-between; padding: .8rem 0; }
     .films time { display: block; margin: .1rem 0 0; font-size: .85rem; }

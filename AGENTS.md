@@ -6,7 +6,7 @@ Open the bare address. Watch comes first. Scroll past About the Author into the 
 
 ## Building and checking the page
 
-- Edit `scripts/page.html` for the banner, films, controls and footer. Keep the portfolio and privacy links. The name in the banner is “abrleth”. The book carries the author's name.
+- Edit `scripts/page.html` for the banner, films, controls and footer. Keep the portfolio and privacy links. The selectable name in the banner is `abrleth.,` including the period and comma. The book carries the author's name.
 - `scripts/print.js` reads the print edition, including emphasis, insets and the masks for all 14 drawings. `scripts/build.js` generates `index.html`. In `scripts/narration.json`, each paragraph pairs milliseconds with the normalized print words. A mismatch should stop the build. Keep the printed wording in the book and the spoken wording in the films and transcript.
 - `watch/watch.css` and `formats.css` style the films and the reader. `watch/watch.js` connects them. With JavaScript off, the complete book and native film and audio controls remain available.
 - Use Node 22, Poppler (`pdfimages`), ImageMagick (`magick`) and FFmpeg (`ffmpeg`, `ffprobe`). After installing dependencies with `npm ci`, run `npm run build` and `npm test`. Include the generated page in changes to its source.
