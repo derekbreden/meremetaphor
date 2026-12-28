@@ -1,0 +1,32 @@
+.formats {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    font: 600 1rem/1.3 system-ui, sans-serif;
+}
+.formats > * {
+    padding: .8rem 0;
+    color: #1e5752;
+    text-decoration: none;
+}
+.formats a:hover {
+    color: #9a3521;
+    text-decoration: underline;
+    text-underline-offset: .3rem;
+}
+.formats [aria-current] {
+    color: #21201d;
+    background: linear-gradient(#f7d917, #f7d917) center 72% / 100% .32rem no-repeat;
+}
+.formats > :last-child::before {
+    content: "";
+    display: inline-block;
+    margin-right: .45em;
+    border: .35em solid transparent;
+    border-left: .56em solid;
+    border-right: none;
+}
+#book-content .cover-page {
+    margin-top: 0;
+}

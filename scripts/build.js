@@ -270,6 +270,7 @@ async function extractText() {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, maximum-scale=1.0, initial-scale=1.0, user-scalable=no">
     <title>Mere Metaphor</title>
+    <link rel="stylesheet" href="formats.css" media="screen">
     <style>
         body {
             font-family: Georgia, serif;
@@ -413,6 +414,9 @@ async function extractText() {
         }
         
         @media print {
+            .formats {
+                display: none;
+            }
             .cover-page, .table-of-contents, .chapter-header {
                 page-break-inside: avoid;
             }
@@ -763,6 +767,10 @@ async function extractText() {
     </script>
 </head>
 <body>
+    <nav class="formats" aria-label="Mere Metaphor">
+        <span aria-current="page">Read &amp; listen</span>
+        <a href="watch/">Watch</a>
+    </nav>
     <div class="audio-controls">
         <div class="audio-player">
             <button id="playBtn" class="play-pause-btn">▶</button>
